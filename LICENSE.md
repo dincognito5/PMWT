@@ -1,4 +1,5 @@
 Required Notice: Copyright 2026 dincognito5
+
 Required Notice: The lift angles and beat rates in the built-in movement list are commonly cited values or come from watchrepairtalk.com and WatchUSeek forum members, Ranfft, omegaforums.net and calibercorner.com, and remain their compilers' work, not covered by this license. See README.md, "Movement data sources".
 
 # PolyForm Noncommercial License 1.0.0
