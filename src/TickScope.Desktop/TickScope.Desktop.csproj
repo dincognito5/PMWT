@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\TickScope.Core\TickScope.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The icon for every window's title bar and taskbar button (see App.axaml). -->
+    <AvaloniaResource Include="Assets\pmwt.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.1.4" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.1.4" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.4" />
+    <PackageReference Include="Avalonia.Controls.DataGrid" Version="12.1.2" />
+    <PackageReference Include="ScottPlot.Avalonia" Version="5.1.59" />
+    <!-- Windows audio (WASAPI); only used when running on Windows. -->
+    <PackageReference Include="NAudio.Wasapi" Version="3.3.0" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>PMWT</AssemblyName>
+    <RootNamespace>TickScope.Desktop</RootNamespace>
+    <Product>PMWT</Product>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- Drawn by tools/icon/make-icon.ps1. -->
+    <ApplicationIcon>Assets\pmwt.ico</ApplicationIcon>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <!-- AVLN3001: windows take constructor arguments, so the XAML designer cannot create them; nothing else needs to. -->
+    <NoWarn>$(NoWarn);AVLN3001</NoWarn>
+  </PropertyGroup>
+
+</Project>

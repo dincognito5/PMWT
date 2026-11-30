@@ -1,0 +1,63 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="TickScope.Desktop.App"
+             RequestedThemeVariant="Dark">
+    <Application.Resources>
+        <SolidColorBrush x:Key="TileBrush" Color="#1C1F24" />
+        <SolidColorBrush x:Key="TileBorderBrush" Color="#2E333B" />
+        <SolidColorBrush x:Key="MutedBrush" Color="#9AA3AE" />
+    </Application.Resources>
+
+    <Application.Styles>
+        <FluentTheme />
+        <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />
+
+        <!-- The same dark grey as Windows' own dark windows, rather than Fluent's black. -->
+        <Style Selector=":is(Window)">
+            <Setter Property="Background" Value="#202020" />
+            <Setter Property="Icon" Value="/Assets/pmwt.ico" />
+        </Style>
+        <Style Selector="TextBlock.TileLabel">
+            <Setter Property="Foreground" Value="{StaticResource MutedBrush}" />
+            <Setter Property="FontSize" Value="12" />
+        </Style>
+        <Style Selector="TextBlock.TileValue">
+            <Setter Property="FontSize" Value="34" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="FontFamily" Value="Segoe UI Variable Display, Segoe UI, Cantarell, Noto Sans, DejaVu Sans" />
+        </Style>
+        <Style Selector="Border.Tile">
+            <Setter Property="Background" Value="{StaticResource TileBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource TileBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Padding" Value="14,8" />
+            <Setter Property="Margin" Value="4" />
+        </Style>
+        <Style Selector="TextBlock.SectionHeader">
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="0,14,0,6" />
+        </Style>
+        <Style Selector="TextBlock.FieldLabel">
+            <Setter Property="Foreground" Value="{StaticResource MutedBrush}" />
+            <Setter Property="Margin" Value="0,6,0,2" />
+        </Style>
+        <Style Selector="TextBlock.Muted">
+            <Setter Property="Foreground" Value="{StaticResource MutedBrush}" />
+        </Style>
+        <!-- Long explanations in tooltips wrap instead of running across the screen. -->
+        <Style Selector="ToolTip">
+            <Setter Property="MaxWidth" Value="480" />
+        </Style>
+        <!--
+          Tooltips go just below their control (above it when there is no room), never at the pointer: one placed at
+          the pointer flips up over the control near the bottom of the screen and catches the click meant for it.
+        -->
+        <Style Selector=":is(Control)">
+            <Setter Property="ToolTip.Placement" Value="Bottom" />
+            <!-- No gap: it would push a tooltip flipped above its control down onto it. -->
+            <Setter Property="ToolTip.VerticalOffset" Value="0" />
+        </Style>
+    </Application.Styles>
+</Application>

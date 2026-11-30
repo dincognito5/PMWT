@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PMWT Installation and User Manual</title>
+<style>
+  @page { size: letter; margin: 18mm 17mm 20mm 17mm; }
+  :root { --ink: #1d2430; --muted: #5b6574; --accent: #1e5aa8; --rule: #d8dde5; --soft: #f3f5f8; --warn: #9a5b00; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", system-ui, sans-serif; color: var(--ink); font-size: 10.5pt; line-height: 1.5; margin: 0; background: #fff; }
+  h1, h2, h3 { color: var(--ink); line-height: 1.25; }
+  h1 { font-size: 26pt; margin: 0 0 6pt; letter-spacing: -0.5px; }
+  h2 { font-size: 15pt; margin: 22pt 0 6pt; padding-bottom: 4pt; border-bottom: 2px solid var(--accent); break-after: avoid; }
+  h3 { font-size: 11.5pt; margin: 14pt 0 3pt; break-after: avoid; }
+  p { margin: 0 0 7pt; }
+  ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+  li { margin-bottom: 3pt; }
+  b, strong { font-weight: 600; }
+  .ui { font-weight: 600; white-space: nowrap; }
+  code { font-family: Consolas, monospace; font-size: 9.5pt; background: var(--soft); padding: 0 3px; border-radius: 3px; }
+  .cover { height: 230mm; display: flex; flex-direction: column; justify-content: center; break-after: page; }
+  .cover .sub { font-size: 14pt; color: var(--muted); margin-bottom: 26pt; }
+  .cover img { width: 100%; border: 1px solid var(--rule); border-radius: 6px; }
+  .cover .meta { margin-top: 16pt; color: var(--muted); font-size: 10pt; }
+  .toc { break-after: page; }
+  .toc ol { columns: 2; column-gap: 24pt; padding-left: 16pt; }
+  .toc li { margin-bottom: 4pt; break-inside: avoid; }
+  .toc a { color: var(--ink); text-decoration: none; }
+  figure { margin: 8pt 0 12pt; break-inside: avoid; }
+  figure img { width: 100%; border: 1px solid var(--rule); border-radius: 5px; display: block; }
+  figcaption { font-size: 9pt; color: var(--muted); margin-top: 4pt; }
+  .note, .warn { border-left: 3px solid var(--accent); background: var(--soft); padding: 6pt 10pt; margin: 8pt 0 10pt; break-inside: avoid; }
+  .warn { border-left-color: var(--warn); }
+  .note p:last-child, .warn p:last-child { margin-bottom: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 6pt 0 12pt; font-size: 9.8pt; break-inside: auto; }
+  th, td { text-align: left; vertical-align: top; padding: 4pt 6pt; border-bottom: 1px solid var(--rule); }
+  th { background: var(--soft); font-weight: 600; }
+  tr { break-inside: avoid; }
+  .keep { break-inside: avoid; }
+  .chapter { break-before: page; }
+  .steps li { margin-bottom: 5pt; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <h1>PMWT</h1>
+  <div class="sub">Poor Man's Watch Timegrapher for Windows and Linux — installation and user manual</div>
+  <img src="images/main.png" alt="The PMWT main window measuring a watch">
+  <div class="meta">Version 1.12.0 · For Windows 10 and 11 and Debian or Ubuntu Linux (64-bit) · Test release</div>
+</section>
+
+<section class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#what">What PMWT does</a></li>
+    <li><a href="#install">Installing and removing</a></li>
+    <li><a href="#tour">The main window</a></li>
+    <li><a href="#level">Setting up the microphone</a></li>
+    <li><a href="#clock">Calibrating the microphone clock</a></li>
+    <li><a href="#measure">Measuring a watch</a></li>
+    <li><a href="#reading">Reading the results</a></li>
+    <li><a href="#positions">Positional tests and reports</a></li>
+    <li><a href="#watches">My watches, history and time checks</a></li>
+    <li><a href="#movements">The movement database</a></li>
+    <li><a href="#special">Co-axial, tuning-fork and quiet watches</a></li>
+    <li><a href="#heldback">When readings are held back or marked</a></li>
+    <li><a href="#trouble">Troubleshooting</a></li>
+    <li><a href="#testers">For testers: reporting problems</a></li>
+    <li><a href="#glossary">Glossary</a></li>
+  </ol>
+</section>
+
+<h2 id="what">1. What PMWT does</h2>
+<p>PMWT turns a PC (Windows or Linux) and a microphone into a <b>timegrapher</b>: it listens to a mechanical watch and measures
+how well it keeps time, the way a watchmaker's timing machine does.</p>
+<ul>
+  <li><b>Rate</b>: how many seconds a day the watch gains or loses.</li>
+  <li><b>Amplitude</b>: how far the balance wheel swings, a guide to the health of the movement.</li>
+  <li><b>Beat error</b>: whether the tick and the tock are evenly spaced.</li>
+  <li><b>Beat rate</b>: how fast the watch ticks, detected automatically or taken from the movement.</li>
+</ul>
+<p>It can also follow how a watch keeps time over days of wear, by comparing it with internet time now and then
+(<a href="#timechecks">time checks</a>).</p>
+<p>It shows live graphs while measuring, keeps a record of your watches and their measurements, has a built-in list of
+about 90 common movements with their beat rates and lift angles, and produces PDF reports. It also measures Omega co-axial
+watches (rate only) and tuning-fork watches such as the Bulova Accutron.</p>
+
+<h3>What you need</h3>
+<ul>
+  <li>A PC running Windows 10 or 11, 64-bit (nothing else needs to be installed), or a 64-bit Debian 12 or later,
+      Ubuntu 22.04 or later or a similar Linux with a desktop and PulseAudio or PipeWire sound (the usual on current
+      desktops).</li>
+  <li>A microphone that hears the watch well. A <b>watch stand with a built-in USB microphone</b> works best; a contact
+      (piezo) pickup is even better for quiet watches. An ordinary desk or laptop microphone rarely hears enough.</li>
+  <li>A quiet room. Fans, keyboards and vibrations reach the microphone through the desk.</li>
+  <li>An internet connection only for the optional microphone clock calibration.</li>
+</ul>
+
+<h2 id="install">2. Installing and removing</h2>
+<p>PMWT comes in two forms. Both contain the same program.</p>
+<table>
+  <tr><th>File</th><th>Use it when</th></tr>
+  <tr><td><code>PMWT-1.12.0-Setup.exe</code></td><td>You want PMWT installed with a Start menu entry, a desktop shortcut
+      and an uninstaller. Recommended.</td></tr>
+  <tr><td><code>PMWT-1.12.0-win-x64.zip</code></td><td>You prefer not to run an installer, or want to run PMWT from a
+      folder or USB stick (“portable”).</td></tr>
+  <tr><td><code>pmwt_1.12.0_amd64.deb</code></td><td>You use Debian, Ubuntu or another Linux that installs <code>.deb</code>
+      packages (see <a href="#linux">Installing on Linux</a>).</td></tr>
+</table>
+
+<h3>Using the installer</h3>
+<ol class="steps">
+  <li>Double-click <code>PMWT-1.12.0-Setup.exe</code>.</li>
+  <li>Because this test release is not digitally signed, Windows may show <b>“Windows protected your PC”</b>. Click
+      <span class="ui">More info</span>, then <span class="ui">Run anyway</span>. Your antivirus may also ask; allow it.</li>
+  <li>The setup window opens. <b>Install to</b> shows where PMWT will go: <code>%LOCALAPPDATA%\Programs\PMWT</code>
+      the first time, or where you installed it before. To put it elsewhere, type a folder or click
+      <span class="ui">Browse…</span> (a <i>PMWT</i> folder is made inside the folder you pick).</li>
+  <li>Choose whether to <b>create a desktop shortcut</b> and <b>start PMWT when done</b>, then click
+      <span class="ui">Install</span>. A Start menu entry is always added.</li>
+  <li>It may take a few seconds to open the first time.</li>
+</ol>
+<figure>
+  <img src="images/setup.png" alt="PMWT setup window" style="width:62%">
+  <figcaption>The setup window: where to install, and the shortcut and start options.</figcaption>
+</figure>
+<p>PMWT is installed for your Windows account only, so no administrator rights are needed for folders you can
+write to: anywhere in your user folder or on another drive. Program Files needs administrator rights; the setup says
+so if you pick it (right-click the setup and choose <span class="ui">Run as administrator</span> if you really want it
+there).</p>
+<p>Installing a newer version over an older one keeps your watches, measurements and settings. If you choose a different
+folder, the old copy of the program is removed.</p>
+<p><b>Upgrading from TickScope.</b> PMWT was called TickScope up to version 1.10. The PMWT setup removes TickScope's
+program files, shortcuts and Apps entry, and suggests a PMWT folder next to where TickScope was. The first time PMWT
+starts, it moves your data from <code>%LOCALAPPDATA%\TickScope</code> to <code>%LOCALAPPDATA%\PMWT</code>: every
+watch, measurement, setting and backup comes along, and a database kept on a NAS stays where it is. (If TickScope is
+still running somewhere on this computer, the data is used where it is and moved on a later start.)</p>
+
+<h3>Using the zip file</h3>
+<ol class="steps">
+  <li>Right-click the zip file, choose <span class="ui">Extract All…</span> and pick a folder.</li>
+  <li>Open the folder and double-click <code>PMWT.exe</code>. Keep <code>QuestPDF.Fonts.Lato.br</code> in the same
+      folder: PDF reports need it.</li>
+  <li>If Windows shows “Windows protected your PC”, click <span class="ui">More info</span> → <span class="ui">Run anyway</span>.</li>
+</ol>
+
+<h3>Removing PMWT</h3>
+<p>Open Windows <b>Settings → Apps → Installed apps</b>, find <b>PMWT</b> and choose <span class="ui">Uninstall</span>.
+This removes the program, its shortcuts and its Start menu entry. Only PMWT's own files are deleted: anything else
+you keep in the same folder is left alone. For the zip version, just delete the folder.</p>
+<p>Uninstalling leaves your watches, measurements and settings in place in case you reinstall. To remove them too,
+delete the folder <code>%LOCALAPPDATA%\PMWT</code> (paste that into the File Explorer address bar).</p>
+
+<h3 id="linux">Installing on Linux</h3>
+<ol class="steps">
+  <li>Open a terminal in the folder with the package and install it, which also installs the few system libraries
+      PMWT needs:<br><code>sudo apt install ./pmwt_1.12.0_amd64.deb</code></li>
+  <li>Start PMWT from your desktop's application menu (it is under <i>Utilities</i>), or type <code>pmwt</code>
+      in a terminal.</li>
+</ol>
+<p>The program goes to <code>/opt/pmwt</code>, with this manual in <code>/opt/pmwt/manual</code>. Installing a
+newer package over an older one keeps your data, and the <code>pmwt</code> package replaces an installed
+<code>tickscope</code> one (its data in <code>~/.local/share/TickScope</code> is moved when PMWT first starts). To
+remove PMWT, run <code>sudo apt remove pmwt</code>.</p>
+<p>On Linux, PMWT keeps its data in <code>~/.local/share/PMWT</code> (the hidden <code>.local</code> folder in your
+home folder) rather than <code>%LOCALAPPDATA%\PMWT</code>; everything else below is the same. A database moved to a
+NAS can be shared between Windows and Linux computers. The microphones in the Input list and the gain slider are those
+of your desktop's sound settings (PulseAudio or PipeWire); PMWT puts the input level back as it found it when you close it.</p>
+
+<h3>Where PMWT keeps your data</h3>
+<p>Unless you choose otherwise, everything is stored on your PC, in <code>%LOCALAPPDATA%\PMWT</code>:
+<code>tickscope.db</code> (movements, your watches, their measurements and time checks), <code>settings.json</code> (last-used
+choices, microphone gain and clock calibrations) and a <code>Backups</code> folder. PMWT does not send anything
+anywhere, apart from asking an internet time server for the time during clock calibrations and time checks.</p>
+
+<h3 id="data">Keeping your database on a NAS, and backups</h3>
+<p>In <span class="ui">My watches…</span>, click <span class="ui">Data &amp; backup…</span>.</p>
+<ul>
+  <li><b>Move to another folder…</b> puts the database somewhere else, for example a shared folder on your NAS, so several
+      computers see the same watches. PMWT copies your database there (or, if that folder already has one, asks
+      whether to use it or replace it) and restarts. On your other computers, choose the same folder and pick
+      <i>use the database that is there</i>. Settings such as microphones, gain and clock calibration stay on each computer.</li>
+  <li><b>Use one computer at a time.</b> A database on a network drive can be damaged if two computers write to it at once.
+      PMWT marks the database as in use while it is open, and warns you if it is already open on another computer.</li>
+  <li>If the folder can't be reached when PMWT starts (the NAS is off, or you are away from home), you can try again
+      or use the database on this computer for that session.</li>
+  <li><b>Use this computer's folder</b> goes back to keeping the database locally.</li>
+  <li><b>Automatic backups:</b> each day you use PMWT, a copy of the database is saved on that computer, in
+      <code>%LOCALAPPDATA%\PMWT\Backups</code>; the last 14 are kept.</li>
+  <li><b>Back up now…</b> saves a copy wherever you like (another drive, a USB stick). <b>Restore from a backup…</b> replaces
+      the database with a backup, after showing what each holds; your current data is backed up first.</li>
+</ul>
+
+<h3>Trying it without a watch</h3>
+<p>Choose <b>Simulated watch (demo)</b> as the input and press <span class="ui">Start</span>. Sliders let you set the simulated
+watch's rate, beat error, amplitude and background noise, so you can see how each shows up.</p>
+
+<h2 id="tour">3. The main window</h2>
+<figure>
+  <img src="images/main.png" alt="Main window">
+  <figcaption>The main window measuring a watch (here the built-in simulated watch).</figcaption>
+</figure>
+<table>
+  <tr><th>Area</th><th>What it is for</th></tr>
+  <tr><td>Top row</td><td><span class="ui">Input</span> (the microphone), <span class="ui">↻</span> (refresh the list),
+      <span class="ui">Check level</span>, <span class="ui">Start</span>/<span class="ui">Stop</span>, <span class="ui">Reset</span>
+      (clear and start over), <span class="ui">Save audio…</span> (keep the last 30 s of sound),
+      <span class="ui">Calibrate clock…</span>. The status text at the right says what PMWT is doing.</td></tr>
+  <tr><td>Second row</td><td>Input level, <span class="ui">Signal</span> quality, <span class="ui">Gain</span> and
+      <span class="ui">Auto</span>, <span class="ui">Trigger</span> level and <span class="ui">Remember for watch</span>
+      (section 4).</td></tr>
+  <tr><td>Left panel</td><td>The watch, movement, beat rate, lift angle and averaging window; positions for a positional
+      test; notes, <span class="ui">Save to history</span> and <span class="ui">PDF report…</span>.</td></tr>
+  <tr><td>Result tiles</td><td>Rate, amplitude, beat error and beat rate, coloured green / amber / red against common
+      rules of thumb.</td></tr>
+  <tr><td>Timing trace</td><td>One dot per beat: how far ahead of a perfect watch it is. Ticks are green, tocks amber.</td></tr>
+  <tr><td>Average beat sound</td><td>The sound of the ticks and of the tocks, averaged over recent beats.</td></tr>
+  <tr><td>History</td><td>Rate, amplitude or beat error over the current measurement.</td></tr>
+</table>
+
+<h2 id="level">4. Setting up the microphone</h2>
+<ol class="steps">
+  <li>Plug in the USB microphone and choose it under <span class="ui">Input</span>. If it isn't listed, press
+      <span class="ui">↻</span>.</li>
+  <li>Put the watch on the stand and press <span class="ui">Check level</span>. PMWT listens without measuring.</li>
+  <li>Watch the <b>level bar</b>. It should turn <b>green</b> with each tick (peaks of −10 to −3 dB). Amber means too quiet or
+      very hot; <b>red “clipping!”</b> means the signal is being cut off and the gain must come down.</li>
+  <li>Move the <span class="ui">Gain</span> slider, or press <span class="ui">Auto</span> and let PMWT set it (it aims
+      for peaks around −6 dB and says if the gain is already at its limit).</li>
+  <li>Press <span class="ui">Start</span>.</li>
+</ol>
+
+<h3>Signal quality</h3>
+<p>Next to the level bar, <b>Signal: good / fair / poor (N×)</b> shows how far the beats stand out from the background
+between them. Good is 8× or more; healthy watches on a good stand typically give 10–80×.</p>
+<div class="note"><p><b>Gain cannot fix a poor signal.</b> More gain raises the beats and the background alike. To improve it,
+seat the watch firmly against the microphone, try another position (crown down is often clearest), keep the stand away
+from vibration and fans, and let an automatic's rotor come to rest.</p></div>
+
+<h3>Trigger level</h3>
+<p>The <span class="ui">Trigger</span> slider sets how loud a sound must be (as a share of the beats' loudness) to count as a
+beat. Lower it if beats are missed; raise it if noise is taken for beats. 20–30 % suits most watches.</p>
+
+<h3>Remembering the settings for a watch</h3>
+<p>With one of your watches selected, <span class="ui">Remember for watch</span> stores the gain (for that microphone) and
+trigger level with it; choosing the watch later sets them again. They are also stored when you save a measurement.
+PMWT puts the Windows microphone level back as it was when it closes.</p>
+
+<div class="note"><p>For steadier readings, turn off Windows <b>audio enhancements</b> and <b>automatic gain control</b> for the
+microphone (Settings → System → Sound → your microphone → Properties).</p></div>
+
+<h2 id="clock">5. Calibrating the microphone clock</h2>
+<p>Every rate PMWT measures is timed by the microphone's own clock, and a USB microphone's clock is often off by a
+few seconds a day. Calibrating measures that error once, against internet time, so it can be corrected from then on.</p>
+<figure>
+  <img src="images/calibrate.png" alt="Calibrate microphone clock window" style="width:78%">
+  <figcaption>The calibration window before a run. Press Start; the ± figure starts large and shrinks as the run goes on.</figcaption>
+</figure>
+<ol class="steps">
+  <li>Choose your microphone under <span class="ui">Input</span> and click <span class="ui">Calibrate clock…</span>.</li>
+  <li>Click <span class="ui">Start</span>. No watch or sound is needed. Keep the PC connected to the internet; PMWT keeps
+      it from going to sleep while the calibration runs.</li>
+  <li>Leave it for <b>30–60 minutes, or overnight</b>. Watch the “correction … ± …” line: the ± shrinks over time.</li>
+  <li>When the ± is small enough (for example under 0.2 s/day), click <span class="ui">Save</span>. Save is available after
+      10 minutes.</li>
+</ol>
+<p>The correction is stored for that microphone and applied automatically: the rate tile then reads
+<b>seconds / day · clock-corrected</b>. <span class="ui">Remove saved</span> forgets it. If samples are lost during the run,
+PMWT notices and restarts its count rather than giving a wrong figure.</p>
+
+<h2 id="measure">6. Measuring a watch</h2>
+<ol class="steps">
+  <li><b>Choose the watch.</b> Pick one of your watches under <span class="ui">Watch</span> (this sets its movement, beat rate and
+      lift angle), or pick the <span class="ui">Movement</span> from the list. Type part of a name to search, for example
+      <code>2824</code> or <code>poljot 3133</code>. You can also type the <b>beat rate</b> and <b>lift angle</b> yourself.</li>
+  <li><b>Beat rate.</b> Leave it on <span class="ui">Auto-detect</span> if you don't know it; PMWT works it out within a
+      few seconds. Tuning-fork watches must be set by hand (section 11).</li>
+  <li><b>Lift angle.</b> Only the amplitude depends on it, and only as much as the value is right: check it against the
+      movement's service documentation where you can. Typical values are 49–53°.</li>
+  <li><b>Averaging window.</b> Results are averaged over this many seconds (10 s by default). Longer is steadier; shorter
+      reacts faster when you are adjusting a watch.</li>
+  <li>Press <span class="ui">Start</span> and wait until the window has filled. Figures appear once at least 8 beats over
+      3 seconds are in.</li>
+</ol>
+<div class="note"><p>Measure a fully wound watch that has been running for a while. Let it settle for a few seconds each time
+you move it.</p></div>
+
+<div class="keep">
+<h2 id="reading">7. Reading the results</h2>
+<table>
+  <tr><th>Reading</th><th>Meaning</th><th>Colours (rule of thumb)</th></tr>
+  <tr><td><b>Rate</b> (s/day)</td><td>Seconds gained (+) or lost (−) per day in this position.</td>
+      <td>Green within ±6, amber within ±15, red beyond.</td></tr>
+  <tr><td><b>Amplitude</b> (°)</td><td>How far the balance swings each way. Below the figure: tick and tock separately.
+      “Uncertain” when they disagree or the reading is implausible; “one side only” when only the tick or the tock
+      could be read.</td>
+      <td>Green 250° and up, amber 200–250°, red below 200°.</td></tr>
+  <tr><td><b>Beat error</b> (ms)</td><td>How unevenly the tick and tock are spaced; adjusted by a watchmaker.</td>
+      <td>Green up to 0.5 ms, amber to 1.0 ms, red above.</td></tr>
+  <tr><td><b>Beat rate</b></td><td>Beats per hour (e.g. 28800), with the number of beats averaged.</td><td>—</td></tr>
+</table>
+<p style="color:var(--muted);font-size:9pt">The colours and the assessments in reports are common hobbyist rules of thumb for a fully
+wound watch, not a chronometer certification.</p>
+</div>
+
+<h3>The timing trace</h3>
+<p>Each dot is a beat, plotted as how far ahead of a perfect watch it is (in ms). A line that <b>rises</b> means the watch
+gains time; one that falls means it loses. The <b>gap</b> between the green tick line and the amber tock line is the beat
+error. A tidy pair of straight lines is a healthy watch; scattered dots mean a noisy signal or an irregular watch.</p>
+
+<h3>The average beat sound</h3>
+<p>The sound of the ticks (top) and tocks (bottom), averaged over recent beats. The red line marks the start of the
+beat (unlocking); the dashed line marks the drop. The time between them gives the amplitude.</p>
+
+<h2 id="positions">8. Positional tests and reports</h2>
+<p>A watch runs differently depending on how it lies. A positional test measures it in several positions: dial up (DU),
+dial down (DD), crown up (CU), crown down (CD), crown left (CL) and crown right (CR).</p>
+<ol class="steps">
+  <li>Under <b>Positions</b>, choose the position the watch is in.</li>
+  <li>Wait for steady figures, then press <span class="ui">Record</span>. PMWT moves on to the next position.</li>
+  <li>Turn the watch, wait for it to settle, and record again. Repeat for each position you want.</li>
+  <li>Add <b>Session notes</b> if useful (state of wind, temperature, before/after service).</li>
+  <li>Press <span class="ui">Save to history</span> to keep the measurement with the watch, and/or
+      <span class="ui">PDF report…</span> for a printable report.</li>
+</ol>
+<p>Below the list, PMWT shows the mean rate, the <b>delta</b> (difference between the fastest and slowest position)
+and the largest beat error. <span class="ui">Remove selected</span> and <span class="ui">Clear</span> correct mistakes.</p>
+<p>The <b>PDF report</b> lists the watch details, each position's results, a summary with a rule-of-thumb assessment,
+the timing trace of each position and, for a watch with earlier measurements, its history.</p>
+
+<h2 id="watches">9. My watches, history and time checks</h2>
+<figure>
+  <img src="images/watches.png" alt="My watches window">
+  <figcaption>My watches: each watch's details and its saved measurements.</figcaption>
+</figure>
+<p><span class="ui">My watches…</span> keeps a record of each of your watches: name, brand, model, reference, serial number,
+owner, movement, beat rate, lift angle and notes. <span class="ui">New watch</span> adds one; edit the details and press
+<span class="ui">Save details</span>.</p>
+<p>Every measurement saved with <span class="ui">Save to history</span> is listed under the watch, with a chart of mean rate and
+amplitude over time, so you can follow a watch over the years and before and after a service. Select a measurement and
+press <span class="ui">PDF report…</span> to report on it again, or <span class="ui">Delete session</span> to remove it.
+<span class="ui">Measure this watch</span> selects the watch in the main window. <span class="ui">Data &amp; backup…</span> (bottom left)
+moves the database, for example to a NAS, and backs it up or restores it (see <a href="#data">section 2</a>).</p>
+
+<h3 id="timechecks">Time checks: following a watch's drift over days</h3>
+<p>A timegrapher shows how a watch runs for a few minutes on the stand. <b>Time checks</b> show how it actually keeps time
+over days of wear: you compare the watch with an accurate clock now and then, and PMWT works out how much it gained
+or lost in between. It works for any watch, including quartz, Spring Drive and tuning-fork watches, and it needs no
+microphone.</p>
+<figure>
+  <img src="images/timechecks.png" alt="Time checks window">
+  <figcaption>A week of time checks: the watch gained about 4 seconds a day.</figcaption>
+</figure>
+<ol class="steps">
+  <li>In <span class="ui">My watches…</span>, select the watch and click <span class="ui">Time checks…</span>. The large clock is the
+      <b>reference time</b>: internet time, good to a few hundredths of a second (the line below says how good, and how far
+      your PC's own clock is out).</li>
+  <li>Under <b>1</b>, enter the time the watch will show shortly; <span class="ui">Next minute</span> fills in the next whole
+      minute and the countdown shows how long to wait.</li>
+  <li>Watch the seconds hand. The moment it reaches that time, press <span class="ui">Mark</span> (or the Space bar). The
+      button reacts as you press it, not when you let go.</li>
+  <li>PMWT saves how far ahead or behind the watch is. Add a note if useful, e.g. “worn” or “dial up overnight”.</li>
+  <li>Come back after a day or more, keeping the watch wound, and mark it again. The log shows the change and the rate
+      (s/day) between checks, the summary gives the average over the whole run, and the chart shows the drift.</li>
+</ol>
+<ul>
+  <li>If you <b>set the watch</b>, tick <span class="ui">I have just set the watch (start a new run)</span> before marking: drift
+      is then measured afresh from that check, and earlier runs stay in the log.</li>
+  <li>A press is good to about a quarter of a second, so rates are only given for checks at least an hour apart. A day apart
+      gives the rate to a few tenths of a second a day; a week apart, better still.</li>
+  <li>Edit a note by double-clicking it in the log; <span class="ui">Delete check</span> removes a mistaken check.</li>
+  <li>Without an internet connection the Windows clock is used instead and the check is marked as such. It can be a second
+      or more out, so prefer internet time.</li>
+  <li>After a change to or from daylight saving time, set the watch and start a new run.</li>
+</ul>
+
+<h2 id="movements">10. The movement database</h2>
+<figure>
+  <img src="images/database.png" alt="Movement database window">
+  <figcaption>The movement database: search, edit, add your own.</figcaption>
+</figure>
+<p>About 90 movements are built in: common modern calibers (ETA, Sellita, Seiko, Miyota, Rolex), Omega co-axial
+calibers, Soviet calibers (Poljot, Vostok, Raketa and others), American pocket-watch sizes and tuning-fork movements.
+Open it with <span class="ui">Database…</span>.</p>
+<ul>
+  <li>Type in <span class="ui">Search</span> to filter, e.g. <code>poljot</code>.</li>
+  <li>Double-click a cell to edit it, then <span class="ui">Save changes</span>. <span class="ui">Add movement</span> adds
+    your own. Its lift angle is in the movement's technical documentation; most modern Swiss and Japanese lever
+    movements are between 50° and 53°.</li>
+  <li>Leave the beat rate empty if it is unknown: PMWT will auto-detect it. Give tuning forks in Hz (<code>360 Hz</code>).</li>
+  <li><span class="ui">Use selected</span> picks the highlighted movement for measuring.</li>
+  <li><span class="ui">Restore built-in entries</span> undoes changes to the built-in list (your own movements stay).</li>
+</ul>
+<div class="warn"><p>Lift angles in the list are commonly cited or community-compiled values, not manufacturer data. Where
+it matters, check against the movement's service documentation. Each entry's notes say where its value came from.</p></div>
+<p><b>Sources, with thanks:</b> pocket-watch values from a <a href="https://www.watchrepairtalk.com/">WatchRepairTalk</a> forum list; Soviet calibers
+from a <a href="https://www.watchuseek.com/">WatchUSeek</a> forum thread on Russian lift angles; Omega co-axial calibers
+from <a href="https://ranfft.org/">Ranfft</a>, <a href="https://omegaforums.net/">OmegaForums</a> and
+<a href="https://calibercorner.com/lift-angle/">Caliber Corner</a>. These values remain the work of those sites and
+their members.</p>
+
+<h3>Licence</h3>
+<p>PMWT is copyright 2026 dincognito5 and is shared under the
+<a href="https://polyformproject.org/licenses/noncommercial/1.0.0">PolyForm Noncommercial License 1.0.0</a>
+(<code>LICENSE.md</code>, installed with the program). You may use, copy, change and share it for any non-commercial
+purpose (personal use, hobby, study, research, charities, schools), as long as the licence goes with every copy. Selling it,
+or using it or a changed version for commercial purposes, is not allowed.</p>
+
+<h2 id="special">11. Co-axial, tuning-fork and quiet watches</h2>
+
+<h3>Omega co-axial escapements</h3>
+<p>Tick <span class="ui">Co-axial escapement (rate only)</span>; it is set automatically for Omega co-axial calibers in the
+movement list. A co-axial's tick and tock come from different parts and sound unlike each other, so beat error and
+amplitude cannot be read from the sound. They are shown as <b>n/a</b>; the rate is measured normally.</p>
+
+<h3>Tuning-fork watches (Bulova Accutron and others)</h3>
+<figure>
+  <img src="images/fork.png" alt="Measuring a tuning-fork watch">
+  <figcaption>A tuning-fork watch: the trace shows time gained, the lower plot the hum's strength at each harmonic.</figcaption>
+</figure>
+<p>A tuning-fork watch hums at a fixed frequency instead of ticking. Choose its movement (Bulova Accutron 214 or 218,
+ESA 9162/9164, Omega f300) or set the beat rate to <b>360 Hz tuning fork</b> (300 and 480 Hz are also listed, or type a
+frequency such as <code>360 Hz</code>). Auto-detect does not recognise forks.</p>
+<ul>
+  <li>The rate comes from the fork's exact frequency, shown under the beat rate (e.g. 360.0021 Hz).</li>
+  <li>The timing trace shows the time the watch has gained: a rising line means it runs fast.</li>
+  <li>The lower plot shows how strongly each harmonic of the hum comes through; the clearest (green) is drawn on the
+      trace. The rate is taken from <b>all</b> the strong harmonics together (listed under the beat rate, e.g.
+      “harmonics 1, 2, 7”), so it doesn't change with which one happens to be loudest. A high harmonic such as the
+      7th being strongest is normal for some watches. The Signal readout becomes <b>Hum: N dB</b> — good from 20 dB,
+      not heard below 10 dB.</li>
+  <li>The microphone clock calibration (section 5) applies to tuning forks exactly as to other watches: the fork's
+      frequency is measured with the microphone's clock, so the correction matters even more at fork accuracy.</li>
+  <li>Expect the rate to differ between positions, as with any watch; an Accutron's fork is affected by gravity.</li>
+  <li>Some forks' hum <b>wobbles</b> slightly in a regular rhythm (on one Accutron about every 0.3 and 0.9 s); the rate
+      then wanders a little over short windows. Results appear after 8 seconds; for such a watch choose a 20 or 30 second
+      <b>averaging window</b> and let it settle.</li>
+  <li>Beat error and amplitude are <b>n/a</b> (there is no balance); lift angle, co-axial and trigger are greyed out.</li>
+  <li><b>Gain and Auto</b> work as for ticking watches: Auto sets the hum's peaks to about −6 dB. As with ticks, more gain
+      can't make the hum stand out more from the background; what matters is the watch touching the microphone well.</li>
+  <li>Tuning-fork watches were sold as accurate to about a minute a month (±2 s/day); reports judge them against that.</li>
+</ul>
+<div class="warn"><p><b>Check for mains hum first.</b> 360 Hz is a multiple of 60 Hz mains, and 300 Hz of 50 Hz, so electrical hum
+can sound just like the watch. Before trusting a reading, take the watch off the stand: PMWT should report no hum.
+If it still hears one, move the stand and its cable away from power supplies and chargers.</p></div>
+
+<h3>Quiet watches</h3>
+<p>Some movements are hard for a stand microphone to hear. PMWT looks for beats it missed by their sound where they
+are due, so it copes with fairly weak signals, but if the Signal readout stays <b>poor</b> the figures will be rough or
+held back. See the advice in section 4; a contact pickup helps most.</p>
+
+<div class="keep">
+<h2 id="heldback">12. When readings are held back or marked</h2>
+<table>
+  <tr><th>You see</th><th>Why</th></tr>
+  <tr><td>No figures for the first seconds</td><td>Results appear once at least 8 beats over 3 seconds are averaged, so a
+      handful of beats can't produce figures like +500 s/day. Also after timing restarts.</td></tr>
+  <tr><td>“Beats too irregular to measure”</td><td>The beats scatter far more than a working watch's do. The watch may be
+      hesitating, knocking or badly out of beat — or the signal is very poor.</td></tr>
+  <tr><td>Amplitude marked <b>uncertain</b> (amber; * on reports)</td><td>Tick and tock amplitudes disagree by more than 20°,
+      or the reading is above about 360°, more than a lever escapement can swing. If only one side reads above 360°, the
+      amplitude shown comes from the other side.</td></tr>
+  <tr><td>Amplitude marked <b>one side only</b> († on reports)</td><td>Only the tick or the tock showed a clear third sound
+      (on some movements one beat is a cluster of similar sounds, such as a Poljot 3133 tock). The balance swings equally
+      far both ways, so the figure is sound, but it could not be checked against the other side. Reports still assess it.</td></tr>
+  <tr><td>“timing restarted N×”</td><td>Audio samples were lost (the PC fell behind) or the beat sound changed; timing starts
+      afresh rather than mixing beats from before and after.</td></tr>
+  <tr><td><b>n/a</b> for beat error and amplitude</td><td>Co-axial escapement or tuning fork (section 11).</td></tr>
+</table>
+</div>
+
+<h2 id="trouble">13. Troubleshooting</h2>
+<table>
+  <tr><th>Problem</th><th>Try this</th></tr>
+  <tr><td>“Windows protected your PC” when starting</td><td>Click <span class="ui">More info</span> → <span class="ui">Run anyway</span>.
+      This test release isn't digitally signed.</td></tr>
+  <tr><td>The microphone isn't in the Input list</td><td>Plug it in, press <span class="ui">↻</span>. Check Windows Settings →
+      Privacy &amp; security → Microphone allows desktop apps to use the microphone. On Linux, check it is listed and not
+      muted in your desktop's sound settings (Input).</td></tr>
+  <tr><td>Linux: “running as root”, or “can't open its database”</td><td>Start PMWT as yourself, not with
+      <code>sudo</code>: as root it can't reach your desktop's sound, and the files it makes belong to root, so you
+      can't open them later. If that has happened, give the data folder back to yourself:
+      <code>sudo chown -R $USER: ~/.local/share/PMWT</code>.</td></tr>
+  <tr><td>“Listening — no beats heard”</td><td>Check the watch is running and touching the microphone; raise the gain; lower
+      the trigger.</td></tr>
+  <tr><td>Wild or jumping figures</td><td>Check the Signal readout; reduce noise and vibration; turn off audio enhancements
+      and automatic gain control; try a longer averaging window.</td></tr>
+  <tr><td>Level bar red, “clipping!”</td><td>Lower the gain.</td></tr>
+  <tr><td>Amplitude looks wrong</td><td>Check the lift angle for your movement. A rough or worn watch can also read oddly.</td></tr>
+  <tr><td>Beat rate detected wrongly</td><td>Choose the movement or type the beat rate instead of Auto-detect.</td></tr>
+  <tr><td>Beat error differs between Auto-detect and a set beat rate</td><td>On a watch whose sounds are hard to read (a vintage
+      Seiko 7005, for one, whose first sound is barely above the background), tick and tock can be timed on different parts
+      of their sounds for a while, a false beat error of several ms. PMWT lines such beats up by their loud sound, but
+      if the two still disagree, press <span class="ui">Reset</span> and let it settle again, and keep the quieter figure.
+      Please save the audio and report it.</td></tr>
+  <tr><td>Amplitudes marked *</td><td>Tick and tock disagree, so the amplitude is only a rough figure; reports don't assess averages
+      that include such readings. It is common on worn or unusual movements whose sounds are hard to read.</td></tr>
+  <tr><td>Amplitudes marked †</td><td>Measured on the tick or the tock alone. Another position, or firmer contact with the
+      microphone, may let both be read. The lift angle matters more: a wrong one shifts the figure on both sides alike.</td></tr>
+  <tr><td>Calibration: “No internet time server answered”</td><td>Check the internet connection. Time servers use UDP port 123,
+      which some company networks block.</td></tr>
+  <tr><td>PDF report fails</td><td>For the zip version, keep <code>QuestPDF.Fonts.Lato.br</code> next to
+      <code>PMWT.exe</code>.</td></tr>
+</table>
+
+<h2 id="testers">14. For testers: reporting problems</h2>
+<p>Thank you for testing PMWT. The most useful reports include:</p>
+<ul>
+  <li><b>The version</b>, shown in the window title (e.g. <i>PMWT 1.12.0 (a1b2c3d)</i>).</li>
+  <li><b>The watch</b>: make, movement, beat rate and lift angle used, and roughly what you expected (e.g. a recent service
+      or a reading from another timegrapher).</li>
+  <li><b>A screenshot</b> of the PMWT window when it went wrong (Windows key + Shift + S).</li>
+  <li><b>A sound recording</b>: press <span class="ui">Save audio…</span> right after the problem to keep the last 30 seconds of
+      input as a WAV file. This lets the analysis be replayed exactly and is the single most helpful thing to send.</li>
+  <li><b>Your setup</b>: microphone or stand, and whether the clock has been calibrated.</li>
+</ul>
+<div class="note"><p>Recordings and reports may include personal details (watch names, serial numbers, background sounds).
+Only send what you are happy to share.</p></div>
+
+<div class="keep">
+<h2 id="glossary">15. Glossary</h2>
+<table>
+  <tr><th>Term</th><th>Meaning</th></tr>
+  <tr><td>Amplitude</td><td>How far the balance wheel swings from rest, in degrees. 270–310° is typical of a healthy watch
+      lying flat; lower when vertical or poorly wound.</td></tr>
+  <tr><td>Beat</td><td>One tick or one tock: the escapement releasing the train once.</td></tr>
+  <tr><td>Beat error</td><td>The difference in timing between tick and tock, in milliseconds.</td></tr>
+  <tr><td>Beat rate (bph)</td><td>Beats per hour, e.g. 18,000, 21,600 or 28,800. Tuning forks are given in hertz (Hz).</td></tr>
+  <tr><td>Delta</td><td>The difference between the fastest and slowest position in a positional test.</td></tr>
+  <tr><td>Lift angle</td><td>The angle through which the balance is in contact with the escapement; needed to compute the
+      amplitude. Specific to each movement.</td></tr>
+  <tr><td>Rate</td><td>Seconds gained or lost per day.</td></tr>
+  <tr><td>Co-axial</td><td>Omega's escapement design; its sound doesn't allow beat error or amplitude to be read.</td></tr>
+  <tr><td>Tuning fork</td><td>Electronic watches (Accutron) regulated by a vibrating fork instead of a balance.</td></tr>
+</table>
+</div>
+
+</body>
+</html>

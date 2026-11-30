@@ -1,0 +1,36 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:data="using:TickScope.Core.Data"
+        x:Class="TickScope.Desktop.MovementDatabaseWindow"
+        Title="Movement database" Height="620" Width="1000" WindowStartupLocation="CenterOwner">
+    <DockPanel Margin="12">
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+            <TextBlock Text="Search" VerticalAlignment="Center" Margin="0,0,8,0" />
+            <TextBox x:Name="SearchBox" Width="260" VerticalAlignment="Center" TextChanged="SearchBox_TextChanged" />
+            <TextBlock Classes="Muted" VerticalAlignment="Center" Margin="16,0,0,0" TextWrapping="Wrap"
+                       Text="Double-click a cell to edit it. Leave the beat rate empty to auto-detect; give tuning forks in Hz (e.g. 360 Hz). Lift angles of built-in entries are commonly cited values — check your movement's technical documentation." />
+        </DockPanel>
+
+        <DockPanel DockPanel.Dock="Bottom" Margin="0,10,0,0" LastChildFill="False">
+            <Button Content="Add movement" Click="Add_Click" />
+            <Button Content="Delete" Margin="6,0,0,0" Click="Delete_Click" />
+            <Button Content="Restore built-in entries" Margin="6,0,0,0" Click="Restore_Click" />
+            <Button Content="Close" DockPanel.Dock="Right" Margin="6,0,0,0" Click="Close_Click" />
+            <Button Content="Save changes" DockPanel.Dock="Right" Margin="6,0,0,0" Click="Save_Click" />
+            <Button Content="Use selected" DockPanel.Dock="Right" Click="Use_Click" ToolTip.Tip="Save changes and use the selected movement for measuring" />
+        </DockPanel>
+
+        <DataGrid x:Name="Grid" SelectionMode="Single" HeadersVisibility="Column" CanUserReorderColumns="False"
+                  CellEditEnded="Grid_CellEditEnded" x:DataType="data:Movement">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Manufacturer" Binding="{Binding Manufacturer}" Width="140" />
+                <DataGridTextColumn Header="Caliber" Binding="{Binding Caliber}" Width="150" />
+                <DataGridTextColumn Header="Beat rate (bph / Hz)" Binding="{Binding BeatRate}" Width="175" />
+                <DataGridTextColumn Header="Lift angle (°)" Binding="{Binding LiftAngle}" Width="115" />
+                <DataGridTextColumn Header="Jewels" Binding="{Binding Jewels, TargetNullValue=''}" Width="80" />
+                <DataGridCheckBoxColumn Header="Co-axial" Binding="{Binding CoAxial}" Width="90" />
+                <DataGridTextColumn Header="Notes" Binding="{Binding Notes}" Width="*" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Window>

@@ -1,0 +1,26 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="TickScope.Desktop.CalibrationWindow"
+        Title="Calibrate microphone clock" Width="640" SizeToContent="Height" CanResize="False" WindowStartupLocation="CenterOwner">
+    <StackPanel Margin="16">
+        <TextBlock x:Name="DeviceText" Classes="SectionHeader" Margin="0,0,0,8" />
+        <TextBlock TextWrapping="Wrap" Classes="Muted" Margin="0,0,0,12"
+                   Text="Every rate PMWT measures is timed by the microphone's own clock, and a USB microphone's clock is often off by a few seconds a day. This compares it with internet time. It does not need a watch or any sound: leave it running for 30–60 minutes (longer is more exact) with the computer awake and the internet connected, then save." />
+
+        <TextBlock Text="Saved calibration" FontWeight="SemiBold" />
+        <TextBlock x:Name="SavedText" TextWrapping="Wrap" Margin="0,2,0,12" />
+
+        <TextBlock Text="This run" FontWeight="SemiBold" />
+        <TextBlock x:Name="RunText" TextWrapping="Wrap" Margin="0,2,0,0" Text="Not started." />
+        <TextBlock x:Name="EstimateText" TextWrapping="Wrap" Margin="0,4,0,0" FontSize="16" />
+
+        <DockPanel Margin="0,16,0,0" LastChildFill="False">
+            <Button x:Name="StartButton" Content="Start" Width="90" HorizontalContentAlignment="Center" Click="Start_Click" />
+            <Button x:Name="SaveButton" Content="Save" Width="90" HorizontalContentAlignment="Center" Margin="6,0,0,0" IsEnabled="False" Click="Save_Click"
+                    ToolTip.Tip="Use this result for the microphone from now on" />
+            <Button x:Name="ClearButton" Content="Remove saved" Margin="6,0,0,0" Click="Clear_Click"
+                    ToolTip.Tip="Forget the saved calibration: rates assume the microphone's clock is exact" />
+            <Button Content="Close" Width="90" HorizontalContentAlignment="Center" DockPanel.Dock="Right" Click="Close_Click" />
+        </DockPanel>
+    </StackPanel>
+</Window>

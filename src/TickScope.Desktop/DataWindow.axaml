@@ -1,0 +1,32 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="TickScope.Desktop.DataWindow"
+        Title="Data and backup" Width="760" SizeToContent="Height" CanResize="False" WindowStartupLocation="CenterOwner">
+    <StackPanel Margin="16">
+        <TextBlock Text="Your database" Classes="SectionHeader" Margin="0,0,0,4" />
+        <TextBlock TextWrapping="Wrap" Classes="Muted" Margin="0,0,0,8"
+                   Text="Your watches, their measurements and time checks. Settings such as microphones, gain and clock calibration stay on each computer. Keep the database in a shared folder (for example on a NAS) to use it from several computers." />
+        <SelectableTextBlock x:Name="PathBox" FontFamily="Consolas, DejaVu Sans Mono, monospace" TextWrapping="Wrap" />
+        <TextBlock x:Name="SummaryText" TextWrapping="Wrap" Margin="0,4,0,0" />
+        <TextBlock x:Name="NetworkText" TextWrapping="Wrap" Margin="0,6,0,0" Foreground="#FBBF24" IsVisible="False"
+                   Text="On a network drive: use PMWT on one computer at a time. PMWT warns you if the database is already open somewhere else." />
+        <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+            <Button Content="Move to another folder…" Click="Move_Click"
+                    ToolTip.Tip="Copy the database to another folder (or use the one already there) and keep it there from now on" />
+            <Button x:Name="LocalButton" Content="Use this computer's folder" Margin="6,0,0,0" Click="Local_Click"
+                    ToolTip.Tip="Go back to keeping the database on this computer" />
+            <Button Content="Open folder" Margin="6,0,0,0" Click="OpenDatabaseFolder_Click" />
+        </StackPanel>
+
+        <TextBlock Text="Backups" Classes="SectionHeader" Margin="0,18,0,4" />
+        <TextBlock x:Name="AutoBackupText" TextWrapping="Wrap" Classes="Muted" />
+        <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+            <Button Content="Back up now…" Click="Backup_Click" ToolTip.Tip="Save a copy of the database wherever you like" />
+            <Button Content="Restore from a backup…" Margin="6,0,0,0" Click="Restore_Click"
+                    ToolTip.Tip="Replace the database with a backup (your current data is backed up first)" />
+            <Button Content="Open backups folder" Margin="6,0,0,0" Click="OpenBackups_Click" />
+        </StackPanel>
+
+        <Button Content="Close" Width="90" HorizontalAlignment="Right" HorizontalContentAlignment="Center" Margin="0,18,0,0" Click="Close_Click" />
+    </StackPanel>
+</Window>

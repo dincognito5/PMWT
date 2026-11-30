@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/TickScope.Core/TickScope.Core.csproj" />
+    <Project Path="src/TickScope.Desktop/TickScope.Desktop.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TickScope.Tests/TickScope.Tests.csproj" />
+  </Folder>
+</Solution>

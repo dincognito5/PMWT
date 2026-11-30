@@ -1,0 +1,188 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:sp="using:ScottPlot.Avalonia"
+        xmlns:local="using:TickScope.Desktop"
+        x:Class="TickScope.Desktop.MainWindow"
+        Title="PMWT — Watch Timegrapher" Height="900" Width="1500" MinHeight="560" MinWidth="900"
+        WindowStartupLocation="CenterScreen">
+    <DockPanel>
+        <!-- Toolbar -->
+        <Border DockPanel.Dock="Top" Padding="10,8,10,6" BorderThickness="0,0,0,1" BorderBrush="{StaticResource TileBorderBrush}">
+            <StackPanel>
+                <DockPanel LastChildFill="False">
+                    <TextBlock Text="Input" VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <ComboBox x:Name="DeviceCombo" Width="300" SelectionChanged="DeviceCombo_SelectionChanged" />
+                    <Button x:Name="RefreshDevicesButton" Content="↻" ToolTip.Tip="Refresh device list" Margin="4,0,0,0" Click="RefreshDevices_Click" />
+                    <Button x:Name="CheckLevelButton" Content="Check level" Margin="12,0,0,0" Click="CheckLevel_Click"
+                            ToolTip.Tip="Listen and show the input level without timing, to set the gain before measuring" />
+                    <Button x:Name="StartButton" Content="▶  Start" Width="110" Margin="6,0,0,0" Click="Start_Click" />
+                    <Button Content="Reset" Margin="6,0,0,0" Click="Reset_Click" ToolTip.Tip="Clear measurements and start over" />
+                    <Button Content="Save audio…" Margin="6,0,0,0" Click="SaveAudio_Click" ToolTip.Tip="Save the last 30 seconds of input sound as a WAV file" />
+                    <Button x:Name="CalibrateButton" Content="Calibrate clock…" Margin="6,0,0,0" Click="Calibrate_Click"
+                            ToolTip.Tip="Measure this microphone's clock error against internet time, so rates are corrected for it" />
+
+                    <TextBlock x:Name="StatusText" DockPanel.Dock="Right" VerticalAlignment="Center" Classes="Muted" Margin="12,0,0,0"
+                               Text="Stopped" TextTrimming="CharacterEllipsis" />
+                </DockPanel>
+
+                <!-- Input level strip -->
+                <DockPanel LastChildFill="False" Margin="0,6,0,0">
+                    <TextBlock Text="Level" VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <ProgressBar x:Name="LevelBar" Width="170" Height="12" MinHeight="12" Minimum="-60" Maximum="0" Value="-60" VerticalAlignment="Center"
+                                 ToolTip.Tip="Beat peak level over the last moment (dBFS). Green: good (−10 to −3 dB). Amber: quiet or very hot. Red: clipping." />
+                    <TextBlock x:Name="LevelText" Text="—" Width="62" VerticalAlignment="Center" Margin="8,0,0,0" Classes="Muted" />
+                    <TextBlock x:Name="SignalText" Width="124" VerticalAlignment="Center" />
+
+                    <TextBlock Text="Gain" VerticalAlignment="Center" Margin="10,0,8,0" />
+                    <Slider x:Name="GainSlider" Width="130" VerticalAlignment="Center" IsEnabled="False" ValueChanged="GainSlider_ValueChanged" />
+                    <TextBlock x:Name="GainText" Text="—" Width="62" VerticalAlignment="Center" Margin="6,0,0,0" />
+                    <Button x:Name="AutoGainButton" Content="Auto" Margin="2,0,0,0" Click="AutoGain_Click" IsEnabled="False"
+                            ToolTip.Tip="Listen to the watch (its ticks, or a tuning fork's hum) and set the gain so the peaks are around −6 dB" />
+
+                    <TextBlock Text="Trigger" VerticalAlignment="Center" Margin="16,0,8,0" />
+                    <Slider x:Name="ThresholdSlider" Width="110" Minimum="0.05" Maximum="0.6" Value="0.2" VerticalAlignment="Center"
+                            ValueChanged="ThresholdSlider_ValueChanged"
+                            ToolTip.Tip="Fraction of the beat loudness that marks the start of a beat. Lower it if the first sound is weak; raise it if noise is detected as beats." />
+                    <TextBlock Text="{Binding #ThresholdSlider.Value, StringFormat={}{0:P0}}" VerticalAlignment="Center" Margin="6,0,0,0" Width="40" />
+
+                    <Button x:Name="RememberLevelButton" Content="Remember for watch" Margin="10,0,0,0" Click="RememberLevel_Click" IsEnabled="False"
+                            ToolTip.Tip="Save this gain and trigger level with the selected watch; they are set again when you choose it" />
+                </DockPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Settings side panel -->
+        <Border DockPanel.Dock="Left" Width="320" BorderThickness="0,0,1,0" BorderBrush="{StaticResource TileBorderBrush}">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="14,0,14,14">
+                    <TextBlock Text="Watch" Classes="SectionHeader" />
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Content="My watches…" Margin="6,0,0,0" Click="OpenWatches_Click"
+                                ToolTip.Tip="Add and edit your watches and see their measurement history" />
+                        <ComboBox x:Name="WatchCombo" HorizontalAlignment="Stretch" SelectionChanged="WatchCombo_SelectionChanged" />
+                    </DockPanel>
+                    <TextBlock x:Name="WatchDetails" TextWrapping="Wrap" FontSize="11" Classes="Muted" Margin="0,4,0,0" />
+
+                    <TextBlock Text="Movement" Classes="SectionHeader" />
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Content="Database…" Margin="6,0,0,0" Click="OpenDatabase_Click" />
+                        <local:SearchCombo x:Name="MovementCombo" />
+                    </DockPanel>
+                    <TextBlock x:Name="MovementNotes" TextWrapping="Wrap" FontSize="11" Classes="Muted" Margin="0,4,0,0" />
+
+                    <Grid Margin="0,4,0,0" ColumnDefinitions="*,10,*">
+                        <StackPanel>
+                            <TextBlock Text="Beat rate (bph or Hz)" Classes="FieldLabel" />
+                            <ComboBox x:Name="BphCombo" IsEditable="True" HorizontalAlignment="Stretch"
+                                      LostFocus="BphCombo_Changed" SelectionChanged="BphCombo_SelectionChanged" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Lift angle (°)" Classes="FieldLabel" />
+                            <TextBox x:Name="LiftBox" Text="52" LostFocus="LiftBox_Changed" KeyDown="LiftBox_KeyDown" />
+                        </StackPanel>
+                    </Grid>
+                    <CheckBox x:Name="CoAxialBox" Content="Co-axial escapement (rate only)" Margin="0,8,0,0"
+                              IsCheckedChanged="CoAxialBox_Changed"
+                              ToolTip.Tip="Omega co-axial: tick and tock sound unlike each other, so only the rate can be measured from the sound. Set automatically from the movement." />
+                    <TextBlock Text="Averaging window" Classes="FieldLabel" />
+                    <ComboBox x:Name="IntegrationCombo" HorizontalAlignment="Stretch" SelectionChanged="IntegrationCombo_SelectionChanged" />
+
+                    <StackPanel x:Name="SimulatorPanel" IsVisible="False">
+                        <TextBlock Text="Simulated watch" Classes="SectionHeader" />
+                        <TextBlock Text="{Binding #SimRate.Value, StringFormat=Rate: {0:+0.0;-0.0} s/d}" Classes="FieldLabel" />
+                        <Slider x:Name="SimRate" Minimum="-60" Maximum="60" Value="5" ValueChanged="Sim_Changed" />
+                        <TextBlock Text="{Binding #SimBeatError.Value, StringFormat=Beat error: {0:0.0} ms}" Classes="FieldLabel" />
+                        <Slider x:Name="SimBeatError" Minimum="0" Maximum="3" Value="0.4" ValueChanged="Sim_Changed" />
+                        <TextBlock Text="{Binding #SimAmplitude.Value, StringFormat=Amplitude: {0:0}°}" Classes="FieldLabel" />
+                        <Slider x:Name="SimAmplitude" Minimum="150" Maximum="330" Value="275" ValueChanged="Sim_Changed" />
+                        <TextBlock Text="{Binding #SimNoise.Value, StringFormat=Noise: {0:0.000}}" Classes="FieldLabel" />
+                        <Slider x:Name="SimNoise" Minimum="0" Maximum="0.08" Value="0.01" ValueChanged="Sim_Changed" />
+                    </StackPanel>
+
+                    <TextBlock Text="Positions" Classes="SectionHeader" />
+                    <DockPanel>
+                        <Button x:Name="RecordButton" DockPanel.Dock="Right" Content="Record" Margin="6,0,0,0" Click="Record_Click"
+                                ToolTip.Tip="Store the current averaged result for this position" />
+                        <ComboBox x:Name="PositionCombo" HorizontalAlignment="Stretch" />
+                    </DockPanel>
+                    <DataGrid x:Name="PositionsList" Margin="0,8,0,0" MinHeight="120" IsReadOnly="True" SelectionMode="Single"
+                              HeadersVisibility="Column" CanUserSortColumns="False" CanUserReorderColumns="False"
+                              x:DataType="local:PositionRow">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Pos" Binding="{Binding Code}" Width="62" />
+                            <DataGridTextColumn Header="Rate" Binding="{Binding Rate}" Width="76" />
+                            <DataGridTextColumn Header="Amp" Binding="{Binding Amplitude}" Width="70" />
+                            <DataGridTextColumn Header="BE" Binding="{Binding BeatError}" Width="*" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <TextBlock x:Name="PositionSummary" TextWrapping="Wrap" Margin="0,6,0,0" Classes="Muted" />
+                    <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                        <Button Content="Clear" Click="ClearPositions_Click" />
+                        <Button Content="Remove selected" Margin="6,0,0,0" Click="RemovePosition_Click" />
+                    </StackPanel>
+                    <TextBlock Text="Session notes" Classes="FieldLabel" />
+                    <TextBox x:Name="NotesBox" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="50"
+                             ToolTip.Tip="E.g. state of wind, temperature, before/after service. Saved with the session and printed on the report." />
+                    <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                        <Button x:Name="SaveSessionButton" Content="Save to history" Click="SaveSession_Click" />
+                        <Button x:Name="ReportButton" Content="PDF report…" Margin="6,0,0,0" Click="Report_Click" />
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <!-- Measurements -->
+        <Grid Margin="8" RowDefinitions="Auto,3*,2*">
+            <UniformGrid Columns="4">
+                <Border Classes="Tile">
+                    <StackPanel>
+                        <TextBlock Text="RATE" Classes="TileLabel" />
+                        <TextBlock x:Name="RateText" Text="—" Classes="TileValue" />
+                        <TextBlock x:Name="RateUnitText" Text="seconds / day" Classes="TileLabel" />
+                    </StackPanel>
+                </Border>
+                <Border Classes="Tile">
+                    <StackPanel>
+                        <TextBlock Text="AMPLITUDE" Classes="TileLabel" />
+                        <TextBlock x:Name="AmplitudeText" Text="—" Classes="TileValue" />
+                        <TextBlock x:Name="AmplitudeDetail" Text="degrees" Classes="TileLabel" />
+                    </StackPanel>
+                </Border>
+                <Border Classes="Tile">
+                    <StackPanel>
+                        <TextBlock Text="BEAT ERROR" Classes="TileLabel" />
+                        <TextBlock x:Name="BeatErrorText" Text="—" Classes="TileValue" />
+                        <TextBlock Text="milliseconds" Classes="TileLabel" />
+                    </StackPanel>
+                </Border>
+                <Border Classes="Tile">
+                    <StackPanel>
+                        <TextBlock Text="BEAT RATE" Classes="TileLabel" />
+                        <TextBlock x:Name="BphText" Text="—" Classes="TileValue" />
+                        <TextBlock x:Name="BeatsText" Text="beats per hour" Classes="TileLabel" />
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <Border Grid.Row="1" Classes="Tile" Padding="2">
+                <sp:AvaPlot x:Name="TracePlot" />
+            </Border>
+
+            <Grid Grid.Row="2" ColumnDefinitions="*,*">
+                <Border Classes="Tile" Padding="2">
+                    <sp:AvaPlot x:Name="ScopePlot" />
+                </Border>
+                <Border Grid.Column="1" Classes="Tile" Padding="2">
+                    <DockPanel>
+                        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="8,0,0,0">
+                            <RadioButton x:Name="HistRateRadio" Content="Rate" IsChecked="True" IsCheckedChanged="HistoryKind_Checked" Margin="0,0,12,0" />
+                            <RadioButton x:Name="HistAmpRadio" Content="Amplitude" IsCheckedChanged="HistoryKind_Checked" Margin="0,0,12,0" />
+                            <RadioButton x:Name="HistBeRadio" Content="Beat error" IsCheckedChanged="HistoryKind_Checked" />
+                        </StackPanel>
+                        <sp:AvaPlot x:Name="HistoryPlot" />
+                    </DockPanel>
+                </Border>
+            </Grid>
+        </Grid>
+    </DockPanel>
+</Window>

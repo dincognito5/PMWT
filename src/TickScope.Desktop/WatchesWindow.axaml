@@ -1,0 +1,108 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:sp="using:ScottPlot.Avalonia"
+        xmlns:local="using:TickScope.Desktop"
+        x:Class="TickScope.Desktop.WatchesWindow"
+        Title="My watches" Height="820" Width="1250" MinHeight="500" MinWidth="800" WindowStartupLocation="CenterOwner">
+    <DockPanel Margin="12">
+        <DockPanel DockPanel.Dock="Bottom" Margin="0,10,0,0" LastChildFill="False">
+            <Button Content="Data &amp; backup…" DockPanel.Dock="Left" Click="Data_Click"
+                    ToolTip.Tip="Where your watch database is kept (for example on a NAS), and backing it up or restoring it" />
+            <Button Content="Close" DockPanel.Dock="Right" Margin="6,0,0,0" Click="Close_Click" />
+            <Button x:Name="TimeChecksButton" Content="Time checks…" DockPanel.Dock="Right" Margin="6,0,0,0" Click="TimeChecks_Click"
+                    ToolTip.Tip="Compare this watch with internet time now and then, to follow its drift over days" />
+            <Button x:Name="MeasureButton" Content="Measure this watch" DockPanel.Dock="Right" Click="Measure_Click"
+                    ToolTip.Tip="Select this watch in the main window and use its beat rate and lift angle" />
+        </DockPanel>
+
+        <!-- Watch list -->
+        <DockPanel DockPanel.Dock="Left" Width="240" Margin="0,0,12,0">
+            <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,8,0,0">
+                <Button Content="New watch" Click="New_Click" />
+                <Button Content="Delete" Margin="6,0,0,0" Click="Delete_Click" />
+            </StackPanel>
+            <TextBlock DockPanel.Dock="Top" Text="Watches" Classes="SectionHeader" Margin="0,0,0,6" />
+            <ListBox x:Name="WatchList" SelectionChanged="WatchList_SelectionChanged" />
+        </DockPanel>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel x:Name="DetailPanel" Margin="0,0,14,0">
+                <TextBlock Text="Details" Classes="SectionHeader" Margin="0,0,0,2" />
+                <Grid ColumnDefinitions="*,12,*,12,*" RowDefinitions="Auto,Auto,Auto">
+                    <StackPanel>
+                        <TextBlock Text="Name *" Classes="FieldLabel" />
+                        <TextBox x:Name="NameBox" TextChanged="Field_Changed" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Brand" Classes="FieldLabel" />
+                        <TextBox x:Name="BrandBox" TextChanged="Field_Changed" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="4">
+                        <TextBlock Text="Model" Classes="FieldLabel" />
+                        <TextBox x:Name="ModelBox" TextChanged="Field_Changed" />
+                    </StackPanel>
+                    <StackPanel Grid.Row="1">
+                        <TextBlock Text="Reference" Classes="FieldLabel" />
+                        <TextBox x:Name="ReferenceBox" TextChanged="Field_Changed" />
+                    </StackPanel>
+                    <StackPanel Grid.Row="1" Grid.Column="2">
+                        <TextBlock Text="Serial number" Classes="FieldLabel" />
+                        <TextBox x:Name="SerialBox" TextChanged="Field_Changed" />
+                    </StackPanel>
+                    <StackPanel Grid.Row="1" Grid.Column="4">
+                        <TextBlock Text="Owner" Classes="FieldLabel" />
+                        <TextBox x:Name="OwnerBox" TextChanged="Field_Changed" />
+                    </StackPanel>
+                    <StackPanel Grid.Row="2">
+                        <TextBlock Text="Movement" Classes="FieldLabel" />
+                        <local:SearchCombo x:Name="MovementCombo" />
+                        <TextBox x:Name="MovementNameBox" Margin="0,4,0,0" TextChanged="Field_Changed"
+                                 ToolTip.Tip="Movement name for reports (for a movement not in the database)" />
+                    </StackPanel>
+                    <StackPanel Grid.Row="2" Grid.Column="2">
+                        <TextBlock Text="Beat rate (bph or Hz)" Classes="FieldLabel" />
+                        <ComboBox x:Name="BphCombo" IsEditable="True" HorizontalAlignment="Stretch"
+                                  LostFocus="Field_Changed" SelectionChanged="Field_Changed" />
+                    </StackPanel>
+                    <StackPanel Grid.Row="2" Grid.Column="4">
+                        <TextBlock Text="Lift angle (°)" Classes="FieldLabel" />
+                        <TextBox x:Name="LiftBox" TextChanged="Field_Changed" />
+                    </StackPanel>
+                </Grid>
+                <CheckBox x:Name="CoAxialBox" Content="Co-axial escapement (rate only)" Margin="0,10,0,0"
+                          IsCheckedChanged="Field_Changed"
+                          ToolTip.Tip="Omega co-axial: only the rate can be measured from the sound. Set from the movement." />
+                <TextBlock Text="Notes" Classes="FieldLabel" />
+                <TextBox x:Name="NotesBox" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="54" TextChanged="Field_Changed" />
+                <DockPanel Margin="0,8,0,0" LastChildFill="False">
+                    <Button x:Name="SaveButton" Content="Save details" Click="Save_Click" />
+                    <TextBlock x:Name="SaveStatus" Margin="10,0,0,0" VerticalAlignment="Center" Classes="Muted" />
+                </DockPanel>
+
+                <TextBlock Text="Measurement history" Classes="SectionHeader" />
+                <DataGrid x:Name="SessionsGrid" SelectionMode="Single" HeadersVisibility="Column" MinHeight="140" MaxHeight="260"
+                          CanUserReorderColumns="False" CellEditEnded="SessionsGrid_CellEditEnded" DoubleTapped="SessionsGrid_DoubleTapped"
+                          x:DataType="local:SessionRow">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Date" Binding="{Binding DateText}" IsReadOnly="True" Width="140" />
+                        <DataGridTextColumn Header="Positions" Binding="{Binding Positions}" IsReadOnly="True" Width="140" />
+                        <DataGridTextColumn Header="Mean rate" Binding="{Binding Rate}" IsReadOnly="True" Width="100" />
+                        <DataGridTextColumn Header="Delta" Binding="{Binding Delta}" IsReadOnly="True" Width="90" />
+                        <DataGridTextColumn Header="Amplitude" Binding="{Binding Amplitude}" IsReadOnly="True" Width="100" />
+                        <DataGridTextColumn Header="Max BE" Binding="{Binding BeatError}" IsReadOnly="True" Width="90" />
+                        <DataGridTextColumn Header="Notes (editable)" Binding="{Binding Notes}" Width="*" />
+                    </DataGrid.Columns>
+                </DataGrid>
+                <TextBlock x:Name="NoSessionsText" Classes="Muted" Margin="0,4,0,0" TextWrapping="Wrap"
+                           Text="No saved measurements yet. Measure the watch, record its positions, then click Save to history in the main window." />
+                <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                    <Button Content="PDF report…" Click="SessionReport_Click" ToolTip.Tip="Report for the selected session, with the history up to it" />
+                    <Button Content="Delete session" Margin="6,0,0,0" Click="DeleteSession_Click" />
+                </StackPanel>
+                <Border Classes="Tile" Padding="2" Margin="0,10,0,0" Height="280">
+                    <sp:AvaPlot x:Name="HistoryPlot" />
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

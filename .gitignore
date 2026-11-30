@@ -1,0 +1,19 @@
+# Build output
+bin/
+obj/
+publish/
+TestResults/
+*.user
+.vs/
+
+# Personal data stays local and is never committed: watch recordings (anywhere, including the
+# ones the tests use in tests/TickScope.Tests/Recordings), generated reports and app data.
+*.wav
+/recordings/
+/*.pdf
+*.db
+
+# Packages built by tools/package/build-package.ps1 and build-deb.sh
+/dist/
+/publish-linux/
+/dist-linux/

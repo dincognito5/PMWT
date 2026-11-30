@@ -1,0 +1,12 @@
+<Project>
+  <!--
+    TickScope version, shared by all projects. Bump it for each release and add a CHANGELOG.md entry.
+    MAJOR.MINOR.PATCH: patch = fixes, minor = new features, major = incompatible data changes.
+    The build appends the git commit (e.g. 1.0.0+3f2a1c9…), shown in the title bar and on reports.
+  -->
+  <PropertyGroup>
+    <Version>1.12.0</Version>
+    <Company>PMWT</Company>
+    <Copyright>Copyright 2026 dincognito5. PolyForm Noncommercial 1.0.0</Copyright>
+  </PropertyGroup>
+</Project>

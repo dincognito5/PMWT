@@ -1,0 +1,72 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:sp="using:ScottPlot.Avalonia"
+        xmlns:local="using:TickScope.Desktop"
+        x:Class="TickScope.Desktop.TimeChecksWindow"
+        Title="Time checks" Height="820" Width="1200" MinHeight="560" MinWidth="820" WindowStartupLocation="CenterOwner">
+    <DockPanel Margin="16">
+        <DockPanel DockPanel.Dock="Bottom" Margin="0,10,0,0" LastChildFill="False">
+            <Button x:Name="DeleteButton" Content="Delete check" Click="Delete_Click" IsEnabled="False"
+                    ToolTip.Tip="Remove the selected check from the log" />
+            <Button Content="Close" DockPanel.Dock="Right" Width="90" HorizontalContentAlignment="Center" Click="Close_Click" />
+        </DockPanel>
+
+        <Grid DockPanel.Dock="Top" ColumnDefinitions="400,20,*">
+            <!-- Reference clock and marking -->
+            <StackPanel>
+                <TextBlock x:Name="WatchText" Classes="SectionHeader" Margin="0,0,0,6" />
+                <TextBlock Text="Reference time" Classes="Muted" />
+                <TextBlock x:Name="ClockText" Text="--:--:--.-" FontSize="40" FontWeight="SemiBold" FontFamily="Segoe UI Variable Display, Segoe UI, Cantarell, Noto Sans, DejaVu Sans" />
+                <DockPanel Margin="0,0,0,12">
+                    <Button x:Name="SyncButton" Content="Resync" DockPanel.Dock="Right" Margin="8,0,0,0" Click="Sync_Click"
+                            ToolTip.Tip="Take a fresh reading from the internet time server" />
+                    <TextBlock x:Name="SourceText" TextWrapping="Wrap" Classes="Muted" VerticalAlignment="Center" />
+                </DockPanel>
+
+                <TextBlock Text="1. The time your watch will show" FontWeight="SemiBold" />
+                <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                    <TextBox x:Name="TargetBox" Width="150" FontSize="22" TextChanged="TargetBox_TextChanged"
+                             ToolTip.Tip="Hours:minutes:seconds as shown on the watch, e.g. 14:05:00" />
+                    <Button Content="Next minute" Margin="8,0,0,0" VerticalAlignment="Center" Click="NextMinute_Click"
+                            ToolTip.Tip="Set the time to the next whole minute, with time to get ready" />
+                    <TextBlock x:Name="CountdownText" Margin="12,0,0,0" VerticalAlignment="Center" FontSize="16" />
+                </StackPanel>
+
+                <TextBlock Text="2. Press Mark (or Space) the moment the watch shows it" FontWeight="SemiBold" Margin="0,10,0,4" />
+                <!-- ClickMode Press: marks when pressed, not when released, so the timing is as close as possible. -->
+                <Button x:Name="MarkButton" Content="Mark" Height="58" FontSize="26" Focusable="False" ClickMode="Press"
+                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Click="MarkButton_Click"
+                        ToolTip.Tip="Registers when pressed, not when released, so the timing is as close as possible" />
+
+                <CheckBox x:Name="NewRunBox" Content="I have just set the watch (start a new run)" Margin="0,10,0,0"
+                          ToolTip.Tip="Setting the watch changes its offset: drift is measured afresh from this check" />
+                <TextBlock Text="Note (optional)" Classes="Muted" Margin="0,8,0,2" />
+                <TextBox x:Name="NotesBox" ToolTip.Tip="For example: worn all day, dial up overnight, fully wound" />
+
+                <TextBlock x:Name="ResultText" TextWrapping="Wrap" FontSize="15" Margin="0,8,0,0" />
+            </StackPanel>
+
+            <!-- Summary and chart -->
+            <DockPanel Grid.Column="2">
+                <TextBlock x:Name="SummaryText" DockPanel.Dock="Top" TextWrapping="Wrap" FontSize="16" Margin="0,0,0,8" />
+                <Border Background="#14161A" CornerRadius="6" MinHeight="240">
+                    <sp:AvaPlot x:Name="DriftPlot" />
+                </Border>
+            </DockPanel>
+        </Grid>
+
+        <DataGrid x:Name="ChecksGrid" Margin="0,10,0,0" MinHeight="120" SelectionMode="Single" HeadersVisibility="Column"
+                  CanUserReorderColumns="False" SelectionChanged="ChecksGrid_SelectionChanged" CellEditEnded="ChecksGrid_CellEditEnded"
+                  x:DataType="local:CheckRow">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="When" Binding="{Binding When}" IsReadOnly="True" Width="170" />
+                <DataGridTextColumn Header="Watch" Binding="{Binding Offset}" IsReadOnly="True" Width="110" />
+                <DataGridTextColumn Header="Change" Binding="{Binding Change}" IsReadOnly="True" Width="140" />
+                <DataGridTextColumn Header="Over" Binding="{Binding Over}" IsReadOnly="True" Width="110" />
+                <DataGridTextColumn Header="Rate" Binding="{Binding Rate}" IsReadOnly="True" Width="120" />
+                <DataGridTextColumn Header="Reference" Binding="{Binding Reference}" IsReadOnly="True" Width="210" />
+                <DataGridTextColumn Header="Notes (editable)" Binding="{Binding Notes}" Width="*" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Window>

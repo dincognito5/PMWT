@@ -1,0 +1,91 @@
+Manufacturer;Caliber;Bph;LiftAngle;Jewels;Notes
+ETA;2824-2;28800;51;25;Commonly cited value, verify against manufacturer data.
+ETA;2834-2;28800;51;25;Commonly cited value, verify against manufacturer data.
+ETA;2836-2;28800;51;25;Commonly cited value, verify against manufacturer data.
+ETA;2801-2;28800;51;17;Hand-wound. Commonly cited value, verify against manufacturer data.
+ETA;2892-A2;28800;50;21;Commonly cited value, verify against manufacturer data.
+ETA;Valjoux 7750;28800;50;25;Chronograph. Commonly cited value, verify against manufacturer data.
+Sellita;SW200-1;28800;51;26;Commonly cited value, verify against manufacturer data.
+Sellita;SW300-1;28800;50;25;Commonly cited value, verify against manufacturer data.
+Sellita;SW500;28800;50;25;Chronograph. Commonly cited value, verify against manufacturer data.
+Seiko;NH35 / NH36;21600;53;24;Commonly cited value, verify against manufacturer data.
+Seiko;4R35 / 4R36;21600;53;23;Commonly cited value, verify against manufacturer data.
+Seiko;7S26 / 7S36;21600;53;21;Commonly cited value, verify against manufacturer data.
+Seiko;6R15 / 6R35;21600;53;23;Commonly cited value, verify against manufacturer data.
+Miyota;8215;21600;52;21;Commonly cited value, verify against manufacturer data.
+Miyota;9015;28800;52;24;Commonly cited value, verify against manufacturer data.
+Rolex;3135;28800;52;31;Commonly cited value, verify against manufacturer data.
+Rolex;3035;28800;52;27;Commonly cited value, verify against manufacturer data.
+Rolex;1570;19800;52;26;Commonly cited value, verify against manufacturer data.
+Rolex;1520;19800;52;26;Commonly cited value, verify against manufacturer data.
+Omega;1120;28800;50;23;ETA 2892 based. Commonly cited value, verify against manufacturer data.
+Christopher Ward;CW-001 (SH21);28800;51;31;Twin-barrel, 120 h power reserve. No published lift angle: 51 is an estimate for a Swiss lever 4 Hz movement, verify.
+Christopher Ward;CW-002;28800;51;;True GMT, built on the CW-001 (SH21). No published lift angle: 51 is an estimate for a Swiss lever 4 Hz movement, verify.
+Omega;2500 / 2500A / 2500B;28800;38;;Co-axial escapement: amplitude readings on an ordinary timegrapher (PMWT included) are not reliable even with the right lift angle, rate and beat error are fine. Sources: Ranfft, omegaforums.net, calibercorner.com.
+Omega;2500C / 2500D;25200;38;;Co-axial escapement: amplitude readings on an ordinary timegrapher (PMWT included) are not reliable even with the right lift angle, rate and beat error are fine. Sources: Ranfft, omegaforums.net, calibercorner.com.
+Omega;8400;25200;38;;No-date 8500. Co-axial escapement: amplitude readings on an ordinary timegrapher (PMWT included) are not reliable even with the right lift angle, rate and beat error are fine. Sources: Ranfft, omegaforums.net, calibercorner.com.
+Omega;8500;25200;38;;Co-axial escapement: amplitude readings on an ordinary timegrapher (PMWT included) are not reliable even with the right lift angle, rate and beat error are fine. Sources: Ranfft, omegaforums.net, calibercorner.com.
+Omega;8501;25200;38;;Co-axial escapement: amplitude readings on an ordinary timegrapher (PMWT included) are not reliable even with the right lift angle, rate and beat error are fine. Sources: Ranfft, omegaforums.net, calibercorner.com.
+Omega;8605;;38;;GMT. Co-axial escapement: amplitude readings on an ordinary timegrapher (PMWT included) are not reliable even with the right lift angle, rate and beat error are fine. Sources: Ranfft, omegaforums.net, calibercorner.com.
+Omega;8800;25200;38;;Master Chronometer. Co-axial escapement: amplitude readings on an ordinary timegrapher (PMWT included) are not reliable even with the right lift angle, rate and beat error are fine. Sources: Ranfft, omegaforums.net, calibercorner.com.
+Omega;8806;;36;;Master Chronometer. Co-axial escapement: amplitude readings on an ordinary timegrapher (PMWT included) are not reliable even with the right lift angle, rate and beat error are fine. Sources: Ranfft, omegaforums.net, calibercorner.com.
+Omega;8807;;36;;Master Chronometer. Co-axial escapement: amplitude readings on an ordinary timegrapher (PMWT included) are not reliable even with the right lift angle, rate and beat error are fine. Sources: Ranfft, omegaforums.net, calibercorner.com.
+Omega;8900;25200;38;;Master Chronometer. Co-axial escapement: amplitude readings on an ordinary timegrapher (PMWT included) are not reliable even with the right lift angle, rate and beat error are fine. Sources: Ranfft, omegaforums.net, calibercorner.com.
+Omega;8906;;38;;Master Chronometer. Co-axial escapement: amplitude readings on an ordinary timegrapher (PMWT included) are not reliable even with the right lift angle, rate and beat error are fine. Sources: Ranfft, omegaforums.net, calibercorner.com.
+Omega;9300 / 9301;;38;;Chronograph. Co-axial escapement: amplitude readings on an ordinary timegrapher (PMWT included) are not reliable even with the right lift angle, rate and beat error are fine. Sources: Ranfft, omegaforums.net, calibercorner.com.
+Omega;9900;28800;38;;Master Chronometer chronograph. Co-axial escapement: amplitude readings on an ordinary timegrapher (PMWT included) are not reliable even with the right lift angle, rate and beat error are fine. Sources: Ranfft, omegaforums.net, calibercorner.com.
+Omega;9901;;38;;Master Chronometer chronograph. Co-axial escapement: amplitude readings on an ordinary timegrapher (PMWT included) are not reliable even with the right lift angle, rate and beat error are fine. Sources: Ranfft, omegaforums.net, calibercorner.com.
+Omega;9920;;38;;Master Chronometer chronograph. Co-axial escapement: amplitude readings on an ordinary timegrapher (PMWT included) are not reliable even with the right lift angle, rate and beat error are fine. Sources: Ranfft, omegaforums.net, calibercorner.com.
+Omega;3861;;36;;Moonwatch Master Chronometer. Disputed: 36 is quoted on forums but unconfirmed, and others suggest 50 (Lemania 1873 based). Check with a reading at both. Co-axial escapement: amplitude readings on an ordinary timegrapher (PMWT included) are not reliable even with the right lift angle, rate and beat error are fine. Sources: Ranfft, omegaforums.net, calibercorner.com.
+Bulova Accutron;214;2592000;52;;The original Accutron (1960). Tuning fork: rate only (no balance, so no beat error or amplitude), the lift angle is not used.
+Bulova Accutron;218;2592000;52;;Second-generation Accutron (from 1965), including date and day-date versions. Tuning fork: rate only (no balance, so no beat error or amplitude), the lift angle is not used.
+ESA;9162;2160000;52;;"Mosaba" tuning-fork movement, used by many Swiss brands. Tuning fork: rate only (no balance, so no beat error or amplitude), the lift angle is not used.
+ESA;9164;2160000;52;;Day-date version of the 9162. Tuning fork: rate only (no balance, so no beat error or amplitude), the lift angle is not used.
+Omega;1220 (f300);2160000;52;;Constellation / Seamaster f300 Hz, ESA 9162 based, verify the caliber number. Tuning fork: rate only (no balance, so no beat error or amplitude), the lift angle is not used.
+Omega;1250 (f300);2160000;52;;f300 Hz, ESA 9162 based, verify the caliber number. Tuning fork: rate only (no balance, so no beat error or amplitude), the lift angle is not used.
+Omega;1260 (f300);2160000;52;;f300 Hz day-date, ESA 9164 based, verify the caliber number. Tuning fork: rate only (no balance, so no beat error or amplitude), the lift angle is not used.
+Chaika;13xx;;46;;Forum-compiled value (WatchUSeek thread on Russian lift angles), verify. Use Auto-detect for the beat rate.
+Luch;18xx;;46;;Forum-compiled value (WatchUSeek thread on Russian lift angles), verify. Use Auto-detect for the beat rate.
+Luch;22xx;;49;;Forum-compiled value (WatchUSeek thread on Russian lift angles), verify. Use Auto-detect for the beat rate.
+Molnija;36xx;;42;;One forum post gives 52 for the 3602. Forum-compiled value (WatchUSeek thread on Russian lift angles), verify. Use Auto-detect for the beat rate.
+Pobeda;K26;;42;;Forum-compiled value (WatchUSeek thread on Russian lift angles), verify. Use Auto-detect for the beat rate.
+Poljot;2609;;51;;Forum-compiled value (WatchUSeek thread on Russian lift angles), verify. Use Auto-detect for the beat rate.
+Poljot;2612;;49;;Forum-compiled value (WatchUSeek thread on Russian lift angles), verify. Use Auto-detect for the beat rate.
+Poljot;2614;;51;;Forum-compiled value (WatchUSeek thread on Russian lift angles), verify. Use Auto-detect for the beat rate.
+Poljot;3017;;48;;Forum-compiled value (WatchUSeek thread on Russian lift angles), verify. Use Auto-detect for the beat rate.
+Poljot;3133;;51;;Forum-compiled value (WatchUSeek thread on Russian lift angles), verify. Use Auto-detect for the beat rate.
+Poljot (Kirovskie);2409;;49;;Forum-compiled value (WatchUSeek thread on Russian lift angles), verify. Use Auto-detect for the beat rate.
+Raketa;26xx;;42;;Forum-compiled value (WatchUSeek thread on Russian lift angles), verify. Use Auto-detect for the beat rate.
+Slava;16xx;;49;;Forum-compiled value (WatchUSeek thread on Russian lift angles), verify. Use Auto-detect for the beat rate.
+Slava;24xx;;49;;Forum-compiled value (WatchUSeek thread on Russian lift angles), verify. Use Auto-detect for the beat rate.
+Slava;5498;;47;;Forum-compiled value (WatchUSeek thread on Russian lift angles), verify. Use Auto-detect for the beat rate.
+Vostok;22xx;;46;;Forum-compiled value (WatchUSeek thread on Russian lift angles), verify. Use Auto-detect for the beat rate.
+Vostok;24xx;;42;;Forum-compiled value (WatchUSeek thread on Russian lift angles), verify. Use Auto-detect for the beat rate.
+Vostok;28xx;;44;;Also quoted as 46 for the 2809. Forum-compiled value (WatchUSeek thread on Russian lift angles), verify. Use Auto-detect for the beat rate.
+Zarja;15xx;;43.33;;Forum-compiled value (WatchUSeek thread on Russian lift angles), verify. Use Auto-detect for the beat rate.
+Zarja;16xx;;44.3;;Forum-compiled value (WatchUSeek thread on Russian lift angles), verify. Use Auto-detect for the beat rate.
+Zarja;20xx;;44.3;;Forum-compiled value (WatchUSeek thread on Russian lift angles), verify. Use Auto-detect for the beat rate.
+Illinois (Ball);12 size;;45;;Pocket watch. Forum-compiled value (watchrepairtalk.com), lift angles vary within a size, so verify. Use Auto-detect for the beat rate.
+Elgin;12 size;;55;;Pocket watch. Forum-compiled value (watchrepairtalk.com), lift angles vary within a size, so verify. Use Auto-detect for the beat rate.
+Elgin;18 size;;49;;Pocket watch. Forum-compiled value (watchrepairtalk.com), lift angles vary within a size, so verify. Use Auto-detect for the beat rate.
+Elgin;590 16 size 21J;;48;;Pocket watch. Forum-compiled value (watchrepairtalk.com), lift angles vary within a size, so verify. Use Auto-detect for the beat rate.
+Elgin;G.M. Wheeler 16 size;;52;;Pocket watch. Forum-compiled value (watchrepairtalk.com), lift angles vary within a size, so verify. Use Auto-detect for the beat rate.
+Elgin;6 size;;62;;Pocket watch. Forum-compiled value (watchrepairtalk.com), lift angles vary within a size, so verify. Use Auto-detect for the beat rate.
+Hamilton;12 size (pocket);;48;;Pocket watch. Forum-compiled value (watchrepairtalk.com), lift angles vary within a size, so verify. Use Auto-detect for the beat rate.
+Hamilton;912 12 size;;38;;Pocket watch. Forum-compiled value (watchrepairtalk.com), lift angles vary within a size, so verify. Use Auto-detect for the beat rate.
+Hamilton;940 16 size;;60;;Pocket watch. Forum-compiled value (watchrepairtalk.com), lift angles vary within a size, so verify. Use Auto-detect for the beat rate.
+Hamilton;992 16 size;;48;;Pocket watch. Forum-compiled value (watchrepairtalk.com), lift angles vary within a size, so verify. Use Auto-detect for the beat rate.
+Hamilton;992B;;51.5;;Pocket watch. Forum-compiled value (watchrepairtalk.com), lift angles vary within a size, so verify. Use Auto-detect for the beat rate.
+Hamilton;992E;;42;;Pocket watch. Forum-compiled value (watchrepairtalk.com), lift angles vary within a size, so verify. Use Auto-detect for the beat rate.
+Louis Audemars;pocket;;44;;Pocket watch. Forum-compiled value (watchrepairtalk.com), lift angles vary within a size, so verify. Use Auto-detect for the beat rate.
+Hampden;3/0;;52;;Pocket watch. Forum-compiled value (watchrepairtalk.com), lift angles vary within a size, so verify. Use Auto-detect for the beat rate.
+Illinois;12 size;;45;;Pocket watch. Forum-compiled value (watchrepairtalk.com), lift angles vary within a size, so verify. Use Auto-detect for the beat rate.
+Illinois;305 16 size;;48;;Pocket watch. Forum-compiled value (watchrepairtalk.com), lift angles vary within a size, so verify. Use Auto-detect for the beat rate.
+Illinois;6 size;;62;;Pocket watch. Forum-compiled value (watchrepairtalk.com), lift angles vary within a size, so verify. Use Auto-detect for the beat rate.
+A. Lange & Söhne;pocket (vintage);;40;;Pocket watch. Forum-compiled value (watchrepairtalk.com), lift angles vary within a size, so verify. Use Auto-detect for the beat rate.
+Longines;pocket (vintage);;35;;Pocket watch. Forum-compiled value (watchrepairtalk.com), lift angles vary within a size, so verify. Use Auto-detect for the beat rate.
+Waltham;18 size;;38.5;;Pocket watch. Forum-compiled value (watchrepairtalk.com), lift angles vary within a size, so verify. Use Auto-detect for the beat rate.
+Waltham;1888 16 size;;60;;Pocket watch. Forum-compiled value (watchrepairtalk.com), lift angles vary within a size, so verify. Use Auto-detect for the beat rate.
+Waltham;645 16 size 21J;;42;;Pocket watch. Forum-compiled value (watchrepairtalk.com), lift angles vary within a size, so verify. Use Auto-detect for the beat rate.
+Waltham;Crescent Street;;45;;Pocket watch. Forum-compiled value (watchrepairtalk.com), lift angles vary within a size, so verify. Use Auto-detect for the beat rate.
+Waltham;Riverside 16 size;;44;;Pocket watch. Forum-compiled value (watchrepairtalk.com), lift angles vary within a size, so verify. Use Auto-detect for the beat rate.
