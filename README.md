@@ -23,6 +23,11 @@ certified timing instrument.
   pickup** pressed against the case. An ordinary desk or laptop microphone rarely hears enough. (Suction-cup
   "telephone pickups" are usually induction coils, which hear magnetic fields rather than sound, and pick up little
   from a mechanical watch.)
+
+  PMWT was developed with an inexpensive **TGBC** stand (labelled 数字校表仪, "digital watch timing instrument"), sold
+  online as a "TGBC USB timegrapher" for PCs: a plastic cradle that clamps the watch over a built-in pickup, and shows
+  up as an ordinary USB microphone, with no driver to install. It hears most watches well; on some quieter movements
+  the signal is weak, and a longer **Averaging window** or firmer contact helps. Any similar stand should work.
 - A quiet room: fans, keyboards and vibration reach the microphone through the desk.
 - An internet connection only for calibrating the microphone clock and for time checks.
 
